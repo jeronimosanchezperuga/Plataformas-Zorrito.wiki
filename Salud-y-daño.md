@@ -47,10 +47,37 @@ Para administrar valores de salud de nuestro personaje necesitamos un script que
     }
 ```
 
-5. Cuando la cantidad de salud baja a cero vamos a ejecutar una función llamada "LooseALife". Aquí pondremos todos los comportamientos relacionados con el evento de perder una vida. Por ahora solamente vamos a restarle uno a la variable que almacena la cantidad de vidas.
+5. Creemos una función llamada "LooseALife". Aquí pondremos todos los comportamientos relacionados con el evento de perder una vida. Por ahora solamente vamos a restarle uno a la variable que almacena la cantidad de vidas.
 ```C#
-
+    void LooseALife()
+    {
+        livesCount--;
+    }
+```
+6. Pero antes de ejecutar la función LooseALife debemos detectar cuando la cantidad de salud baja a cero. Para eso modificaremos la función TakeDamage para que que quede de la siguiente manera. 
+```C#
+    public void TakeDamage(int damagePoints)
+    {
+        healthPoints -= damagePoints;
+        if (healthPoints <= 0)
+        {
+            LooseALife();            
+        }
+    }
 ```
 
-
-6. Por supuesto que cuando la cantidad de vidas llegue a cero el juego debe terminar, por lo que haremos que el Player se destruya cuando esto pase.
+7. Por supuesto que cuando la cantidad de vidas llegue a cero el juego debe terminar, por lo que haremos que el Player se destruya cuando esto pase. Modifiquemos la función LooseALife para que detecte si no tenemos más vidas. Si aún nos queda una vida el valor de la salud debe restaurarse. 
+```C#
+    void LooseALife()
+    {
+        livesCount--;
+        if (livesCount == 0)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            healthPoints = maxHealthPoints;
+        }
+    }
+```
